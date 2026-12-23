@@ -14,7 +14,7 @@ via:[
 ['2021 – 2024','Nesbo Export','Co-founder and Director of Marketing and Business Development','Brand, website, trade fairs and international channel development for garlic and onions. Two people reporting to me.'],
 ['2021','Onlinemente','Marketing, social media and SEO · Almería','More than 10 brands, including Tribelli, Biosabor and Pizza Vega.'],
 ['2018 – 2021','El Gastrolopitecus','Food communications, self-employed','My own blog, social media and services for the hospitality sector.'],
-['2018 – 2020','Fama Publicidad','Marketing, social media, SEO and SEM · Almería','CASI, HM.Clause, Restaurante Alejandro, Tomate Lover and the La Ecobanda campaign for the University of Almería.'],
+['2018 – 2020','Fama Publicidad','Marketing, social media, SEO and SEM · Almería','CASI, HM.Clause, Restaurante Alejandro (Michelin-starred at the time), Tomate Lover and the La Ecobanda campaign for the University of Almería.'],
 ['2015','Contraportada','Communications consultant','Almería City Council and its Municipal Sports Board: social media, press releases and speeches.'],
 ['2012 – 2018','La Voz de Almería and Cadena SER','Journalist and social media','Web editing and social media, culture, interviews and radio. Mentor to colleagues and interns.']],
 fo:[

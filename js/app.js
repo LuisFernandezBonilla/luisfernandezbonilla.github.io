@@ -61,7 +61,7 @@ $('via').innerHTML=tx('via',[
 ['2021 – 2024','Nesbo Export','Cofundador y director de marketing y desarrollo empresarial','Marca, web, ferias y apertura de canal internacional para ajo y cebolla. Dos personas a mi cargo.'],
 ['2021','Onlinemente','Marketing, redes sociales y SEO · Almería','Más de 10 marcas, entre ellas Tribelli, Biosabor y Pizza Vega.'],
 ['2018 – 2021','El Gastrolopitecus','Comunicación gastronómica, autónomo','Blog propio, redes y servicios para hostelería.'],
-['2018 – 2020','Fama Publicidad','Marketing, redes sociales, SEO y SEM · Almería','CASI, HM.Clause, Restaurante Alejandro, Tomate Lover y la campaña La Ecobanda para la Universidad de Almería.'],
+['2018 – 2020','Fama Publicidad','Marketing, redes sociales, SEO y SEM · Almería','CASI, HM.Clause, Restaurante Alejandro (entonces con estrella Michelin), Tomate Lover y la campaña La Ecobanda para la Universidad de Almería.'],
 ['2015','Contraportada','Consultor de comunicación','Ayuntamiento de Almería y Patronato Municipal de Deportes: redes, notas de prensa y discursos.'],
 ['2012 – 2018','La Voz de Almería y Cadena SER','Redacción y social media','Edición web y redes, cultura, entrevistas y radio. Mentor de compañeros y becarios.']
 ]).map(j=>`<article class="jb"><time>${j[0]}</time><div><h3>${j[1]}</h3><b>${j[2]}</b><p>${j[3]}</p></div></article>`).join('');
