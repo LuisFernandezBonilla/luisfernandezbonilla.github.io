@@ -1,5 +1,6 @@
 // Escena 3D: una sola nube de partículas que cambia de forma en cada capítulo.
 window.Escena=(()=>{
+const PAL3D=window.EN?window.EN.escena:['CRITERIO','¡HOLA!'];
 const cv=document.getElementById('gl'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const api={ok:false,go(){},pal(){},orden(){},pulso(){},mercado(){},tenue(){}};
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:false,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('nogl');return api}
@@ -68,10 +69,10 @@ const F={
    const st=Math.round(k*36)/36,b=st*15,q=rnd()*2-1;return[Math.cos(b)*1.15*q,(st-.5)*9+(rnd()-.5)*.03,Math.sin(b)*1.15*q,2]}),
  libro:()=>make(()=>{const s=rnd()<.5?-1:1,u=rnd(),r=rnd(),x=s*u*2.5,c=Math.sin(u*2.4)*.55-u*.12;if(r<.45){const f=(rnd()*13|0)/13,ok=u>.12&&u<.9;return[x,c+.02,(ok?f-.46:rnd()-.5)*3.2,ok?1:0]}
    if(r<.8)return[x,c-(rnd()*6|0)*.055-.05,(rnd()<.5?-1:1)*1.75+(rnd()-.5)*.03,0];return[s*2.5+(rnd()-.5)*.03,Math.sin(2.4)*.55-.12-rnd()*.3,(rnd()-.5)*3.5,2]}),
- criterio:()=>texto('CRITERIO',7.6),hola:()=>texto('¡HOLA!',6.2)
+ criterio:()=>texto(PAL3D[0],7.6),hola:()=>texto(PAL3D[1],6.2)
 };
 const cache={};
-document.fonts&&document.fonts.load('900 260px Anybody','CRITERIO¡HOLA!');
+document.fonts&&document.fonts.load('900 260px Anybody',PAL3D.join(''));
 /* ---- composición por capítulo: x,y (fracción de media pantalla), escala, giro ---- */
 const L={voz:{x:.6,y:0,s:1,z:1.25,op:.95,mouse:1,voz:1},campo:{x:0,y:-.3,s:1,ms:.8,z:1.7,wave:1,op:.9,mop:.75},globo:{x:.57,y:0,s:1.12,mx:0,my:.42,ms:.52,back:1,z:1.35},cebolla:{x:.5,y:0,s:1.35,ms:.9,z:1.6,spin:.16,op:.55,mop:.1},
  olla:{x:.5,y:-.12,s:.92,mx:0,my:.5,ms:.4,z:1.6,spin:.14,rx:.3},nube:{x:0,y:0,s:1,ms:.8,z:2,spin:.03,op:.16,mop:.1},criterio:{x:0,y:.02,s:1,ms:.36,z:1.7,mouse:1},helice:{x:.72,y:0,s:1,mx:1.2,ms:.8,z:1.6,spin:.3,op:.95,mop:.2},

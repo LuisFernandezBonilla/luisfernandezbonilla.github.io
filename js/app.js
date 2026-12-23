@@ -2,6 +2,8 @@
 const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,raton=matchMedia('(hover:hover) and (pointer:fine)').matches,movil=()=>innerWidth<=820;
 gsap.registerPlugin(ScrollTrigger,SplitText);
+// la versión inglesa (en/textos.js) sustituye los textos; sin ella, valen los de aquí
+const EN=window.EN,tx=(k,es)=>EN?EN[k]:es;
 
 /* ---------- mundos de color: [fondo, acento] por capítulo ---------- */
 const CAP=['hero','mani','b2b','casos','gastro','archivo','ia','marcas','via','form','contacto'];
@@ -16,13 +18,14 @@ const viste=()=>{const m=mundo(cap),s=document.documentElement.style;for(const k
 const ir=c=>{if(c===cap&&ir.ya)return;ir.ya=1;cap=c;const m=viste();Escena.go(FORMA[c],m);Escena.pal&&FORMA[c]==='nube'&&Escena.pal(m);$$('nav div a').forEach(a=>a.classList.toggle('on',a.hash==='#'+({b2b:'b2b',casos:'casos',gastro:'casos',archivo:'casos',ia:'ia',via:'trayectoria',form:'trayectoria',contacto:'contacto'}[c]||'')))};
 
 /* ---------- datos ---------- */
-const P=id=>PF.find(p=>p.id===id),src=n=>'img/'+n+'.jpg';
+const P=id=>PF.find(p=>p.id===id),src=n=>(EN?'../':'')+'img/'+n+'.jpg';
 const CASOS=[
  {id:'ajf',t:'Productos AJF',p:'Modernizar la imagen de un fabricante de insumos agrícolas con más de 50 años: marca, web, landings y campañas.',r:'Del envase a la feria, una sola voz',im:['ajf-web','ajf-fachada','ajf-posts'],k:['#0c5538','#fff6e2','#f2b322','#10291d']},
  {id:'ajf',t:'Sulfega',p:'Un escudo para el cultivo. Una trama que forma cruces sanitarias y que funciona igual en una valla, un saco o una furgoneta.',r:'De la guía de marca a la carretera',im:['sulfega-valla','sulfega-stories','sulfega-flota'],k:['#df203b','#ffffff','#ffffff','#c4162f']},
  {id:'nesbo',t:'Nesbo Export',p:'Una exportadora de ajo y cebolla creada desde cero: marca, catálogo, packaging, web y desarrollo de negocio.',r:'Europa, Canadá, EE. UU., Emiratos y Brasil',im:['nesbo-cebolla','nesbo-tarjeta','nesbo-roja'],k:['#14747d','#ffffff','#e5b837','#0d3a3f']},
  {id:'capital',t:'Periodismo en el diario líder de Almería',p:'Más de seis años en La Voz de Almería y Cadena SER: cultura, entrevistas, reportajes, radio, edición web y redes. Y la gastronomía, contada desde las barras y las cocinas.',r:'La Voz de Almería · Cadena SER',im:['prensa-tony','prensa-tomate','prensa-landin'],k:['#fbf6ec','#1b1513','#e61636','#ffffff']}];
-$('tr').insertAdjacentHTML('beforeend',CASOS.map((c,i)=>`<article class="cs cs-${c.id}" data-i="${i}"><div class="tx"><h3>${c.t}</h3><p>${c.p}</p><p class="rs">${c.r}</p><button data-open="${c.id}">Ver el caso</button></div><div class="im">${c.im.map(n=>`<img src="${src(n)}" alt="">`).join('')}</div></article>`).join(''));
+if(EN)CASOS.forEach((c,i)=>Object.assign(c,EN.casos[i]));
+$('tr').insertAdjacentHTML('beforeend',CASOS.map((c,i)=>`<article class="cs cs-${c.id}" data-i="${i}"><div class="tx"><h3>${c.t}</h3><p>${c.p}</p><p class="rs">${c.r}</p><button data-open="${c.id}">${tx('ver','Ver el caso')}</button></div><div class="im">${c.im.map(n=>`<img src="${src(n)}" alt="">`).join('')}</div></article>`).join(''));
 // cada caso lleva los colores de su marca: [fondo, texto, botón, texto del botón]
 $$('.cs').forEach((e,i)=>['--cb','--ci','--ca','--co'].forEach((v,n)=>e.style.setProperty(v,CASOS[i].k[n])));
 
@@ -30,13 +33,15 @@ const GR={b2b:['ajf','nesbo','hmclause','webs'],food:['nesbo','casi','lover','tr
 const FIL=[['todo','Todo'],['b2b','B2B'],['food','Alimentación y restauración'],['rel','Artículos y entrevistas']];
 const ORD=['ajf','nesbo','gastro','hmclause','casi','tribelli','biosabor','alejandro','lover','pizzavega','capital','gala','landin','tomate','estefania','ecobanda','webs'].filter(P);
 const foto=p=>p.img?[src(p.img[0][0]),'']:[src('logos/'+p.logo),'lg'];
+if(EN)FIL.forEach((f,i)=>f[1]=EN.fil[i]);
 $('fil').innerHTML=FIL.map(([k,n],i)=>`<button data-f="${k}" aria-pressed="${!i}">${n}</button>`).join('');
 const lista=f=>{$('lista').innerHTML=ORD.filter(i=>f==='todo'||GR[f].includes(i)).map(i=>{const p=P(i),[u,c]=foto(p);return`<button class="li" data-open="${i}"><img class="th ${c}" src="${u}" alt="" loading="lazy"><b>${p.t}</b><span>${p.s}</span><i>${p.y||''}</i></button>`}).join('');if(!quieto)gsap.from('.li',{y:40,opacity:0,stagger:.035,duration:.6,ease:'power3.out',clearProps:'all'});ScrollTrigger.refresh()};
 $('fil').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));lista(b.dataset.f)};
 
 /* ficha */
 const fi=$('fi');let act=0;
-const ficha=i=>{act=(i+ORD.length)%ORD.length;const p=P(ORD[act]);$('fb').innerHTML=`<p><b>${p.y||''}</b></p><h3>${p.t}</h3><p>${p.s}</p><blockquote>«${p.idea}»</blockquote><div class="d2"><div><h4>El reto</h4><p>${p.reto}</p></div><div><h4>Lo que hice</h4><ul>${p.hice.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>${p.img?`<h4>Piezas</h4><div class="pz">${p.img.map(([f,c])=>`<figure><button aria-label="Ampliar: ${c}"><img src="${src(f)}" alt="${c}" loading="lazy"></button><figcaption>${c}</figcaption></figure>`).join('')}</div>`:''}<div class="d2">${p.res?`<div><h4>Resultado</h4><p>${p.res}</p></div>`:''}${p.rol?`<div><h4>Mi papel</h4><p>${p.rol}</p></div>`:''}</div>${p.links.length?`<h4>Verlo en vivo</h4><div class="dl">${p.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`:''}`;fi.scrollTop=0;if(!fi.open){fi.showModal();lenis&&lenis.stop()}};
+const FI=tx('ficha',{reto:'El reto',hice:'Lo que hice',piezas:'Piezas',ampliar:'Ampliar',res:'Resultado',rol:'Mi papel',vivo:'Verlo en vivo',q:'«»'});
+const ficha=i=>{act=(i+ORD.length)%ORD.length;const p=P(ORD[act]);$('fb').innerHTML=`<p><b>${p.y||''}</b></p><h3>${p.t}</h3><p>${p.s}</p><blockquote>${FI.q[0]}${p.idea}${FI.q[1]}</blockquote><div class="d2"><div><h4>${FI.reto}</h4><p>${p.reto}</p></div><div><h4>${FI.hice}</h4><ul>${p.hice.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>${p.img?`<h4>${FI.piezas}</h4><div class="pz">${p.img.map(([f,c])=>`<figure><button aria-label="${FI.ampliar}: ${c}"><img src="${src(f)}" alt="${c}" loading="lazy"></button><figcaption>${c}</figcaption></figure>`).join('')}</div>`:''}<div class="d2">${p.res?`<div><h4>${FI.res}</h4><p>${p.res}</p></div>`:''}${p.rol?`<div><h4>${FI.rol}</h4><p>${p.rol}</p></div>`:''}</div>${p.links.length?`<h4>${FI.vivo}</h4><div class="dl">${p.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`:''}`;fi.scrollTop=0;if(!fi.open){fi.showModal();lenis&&lenis.stop()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)ficha(ORD.indexOf(b.dataset.open))});
 fi.addEventListener('close',()=>lenis&&lenis.start());fi.addEventListener('click',e=>{if(e.target===fi)return fi.close();const f=e.target.closest('.pz figure');f&&f.classList.toggle('big')});
 fi.addEventListener('keydown',e=>{if(e.key==='ArrowRight')ficha(act+1);if(e.key==='ArrowLeft')ficha(act-1)});
@@ -44,13 +49,14 @@ $('fx').onclick=()=>fi.close();$('fp').onclick=()=>ficha(act-1);$('fn').onclick=
 
 /* mercados */
 const MER=[['Europa',50,8,'Ventas en Europa y ferias en Madrid y Berlín.'],['Canadá',48,-82,'Apertura y gestión del canal, en trato directo con importadores.'],['EE. UU.',38,-88,'Apertura del canal con importadores y distribuidores.'],['Brasil',-14,-50,'Ajo y cebolla por contenedor marítimo.'],['Emiratos',25,52,'Operaciones por vía marítima para Oriente Medio.']];
+if(EN)MER.forEach((m,i)=>[m[0],m[3]]=EN.mer[i]);
 $('mk').innerHTML=MER.map((m,i)=>`<button data-i="${i}">${m[0]}</button>`).join('');
 let mAuto=!quieto,mi=0;const mer=i=>{mi=i;const m=MER[i];$$('#mk button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('mkt').textContent=m[3];Escena.mercado(m[1],m[2])};mer(0);
 $('mk').onclick=e=>{const b=e.target.closest('button');if(b){mAuto=false;mer(+b.dataset.i)}};
 setInterval(()=>{if(mAuto&&cap==='b2b'&&!document.hidden)mer((mi+1)%MER.length)},3600);
 
 /* trayectoria y formación */
-$('via').innerHTML=[
+$('via').innerHTML=tx('via',[
 ['2025 – hoy','Productos AJF','Responsable de marketing · Sevilla','Estrategia, marca, campañas y web de un fabricante de insumos agrícolas. Coordino diseño interno y proveedores.'],
 ['2021 – 2024','Nesbo Export','Cofundador y director de marketing y desarrollo empresarial','Marca, web, ferias y apertura de canal internacional para ajo y cebolla. Dos personas a mi cargo.'],
 ['2021','Onlinemente','Marketing, redes sociales y SEO · Almería','Más de 10 marcas, entre ellas Tribelli, Biosabor y Pizza Vega.'],
@@ -58,23 +64,24 @@ $('via').innerHTML=[
 ['2018 – 2020','Fama Publicidad','Marketing, redes sociales, SEO y SEM · Almería','CASI, HM.Clause, Restaurante Alejandro, Tomate Lover y la campaña La Ecobanda para la Universidad de Almería.'],
 ['2015','Contraportada','Consultor de comunicación','Ayuntamiento de Almería y Patronato Municipal de Deportes: redes, notas de prensa y discursos.'],
 ['2012 – 2018','La Voz de Almería y Cadena SER','Redacción y social media','Edición web y redes, cultura, entrevistas y radio. Mentor de compañeros y becarios.']
-].map(j=>`<article class="jb"><time>${j[0]}</time><div><h3>${j[1]}</h3><b>${j[2]}</b><p>${j[3]}</p></div></article>`).join('');
-$('fo').innerHTML=[
+]).map(j=>`<article class="jb"><time>${j[0]}</time><div><h3>${j[1]}</h3><b>${j[2]}</b><p>${j[3]}</p></div></article>`).join('');
+$('fo').innerHTML=tx('fo',[
 ['2006 – 2011','Licenciatura en Periodismo y Comunicación Social','Universidad Miguel Hernández, Elche'],['2012 – 2013','Máster en Gestión, Comunicación y Marketing Deportivo','ESCO Business School, Granada'],
 ['Dic. 2026','AI Fluency: Framework and foundations','Claude Academy, Anthropic'],['Nov. 2026','Introduction to Claude Cowork','Claude Academy, Anthropic'],['Nov. 2026','Claude 101','Claude Academy, Anthropic'],
 ['2024','Google Ads Search','Google Skillshop'],['2024','Google AI-Powered Ads','Google Skillshop'],['2021','Experto en SEO, Marketing','Webpositer Academy'],
 ['2016','Community Manager y Experto en Reputación Online','Escuela de Negocios y Dirección'],['2017','CAE, inglés C1','Cambridge']
-].map(f=>`<article><time>${f[0]}</time><div><h3>${f[1]}</h3><p style="margin-top:10px">${f[2]}</p></div></article>`).join('');
+]).map(f=>`<article><time>${f[0]}</time><div><h3>${f[1]}</h3><p style="margin-top:10px">${f[2]}</p></div></article>`).join('');
 $$('#fo article').slice(-2).forEach(a=>a.style.gridColumn=movil()?'':'span 6');
 
 /* criterio */
+const CR=tx('cri',['Sin criterio: mucho ruido y ninguna idea.','Con dirección: empieza a tener sentido.','Con criterio: un mensaje que se entiende.']);
 const cri=$('cri'),crt=$('crt');let tocado=false;
-const pon=v=>{cri.value=v;Escena.orden(v/100);crt.textContent=v<30?'Sin criterio: mucho ruido y ninguna idea.':v<75?'Con dirección: empieza a tener sentido.':'Con criterio: un mensaje que se entiende.'};pon(matchMedia('(prefers-reduced-motion:reduce)').matches?100:8);
+const pon=v=>{cri.value=v;Escena.orden(v/100);crt.textContent=CR[v<30?0:v<75?1:2]};pon(matchMedia('(prefers-reduced-motion:reduce)').matches?100:8);
 cri.oninput=()=>{tocado=true;pon(+cri.value)};
 
 /* email */
 const aviso=t=>{const o=$('toast');o.textContent=t;o.classList.add('on');clearTimeout(aviso.h);aviso.h=setTimeout(()=>o.classList.remove('on'),2000)};
-$('mail').onclick=()=>navigator.clipboard.writeText('luisfezbonilla@gmail.com').then(()=>aviso('Correo copiado'),()=>aviso('luisfezbonilla@gmail.com'));
+$('mail').onclick=()=>navigator.clipboard.writeText('luisfezbonilla@gmail.com').then(()=>aviso(tx('copiado','Correo copiado')),()=>aviso('luisfezbonilla@gmail.com'));
 
 /* ---------- scroll suave ---------- */
 let lenis=null;
@@ -137,7 +144,7 @@ if(!quieto){
  for(const [s,v] of[['.how',{y:140,rotate:8}],['.iag',{y:120,rotateX:-40}],['#fo',{y:160,rotateX:-55,z:-200}]])ScrollTrigger.batch($$(s+' article'),{start:'top 94%',once:true,onEnter:b=>gsap.fromTo(b,{...v,opacity:0,transformPerspective:1300},{x:0,y:0,z:0,rotate:0,rotateX:0,opacity:1,stagger:.1,duration:1.1,ease:'expo.out'})});
  $$('.jb').forEach(j=>gsap.fromTo(j,{'--k':0},{'--k':1,ease:'none',scrollTrigger:{trigger:j,start:'top 85%',end:'top 45%',scrub:true}}));
  $$('.jb h3').forEach(h=>gsap.from(h,{x:-70,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 90%'}}));
- const nf=new Intl.NumberFormat('es-ES',{useGrouping:'always'});
+ const nf=new Intl.NumberFormat(tx('num','es-ES'),{useGrouping:'always'});
  $$('[data-n]').forEach(b=>{const o={v:0},n=+b.dataset.n;gsap.to(o,{v:n,duration:1.8,ease:'power3.out',snap:{v:1},onUpdate:()=>b.textContent=(b.dataset.p||'')+nf.format(o.v)+(b.dataset.s||''),scrollTrigger:{trigger:b,start:'top 92%'}})});
  ScrollTrigger.create({trigger:'#pin',start:'top top',end:'bottom bottom',onUpdate:s=>{if(!tocado)pon(Math.round(8+Math.min(1,s.progress*1.35)*92))}});
  if(raton){
@@ -154,8 +161,8 @@ if(raton){const fl=$('fl'),im=fl.firstChild,x=gsap.quickTo(fl,'x',{duration:.55,
 /* ---------- marcas con física ---------- */
 const LG=[['ajf','Productos AJF'],['sulfega','Sulfega'],['nesbo','Nesbo Export'],['gastro','El Gastrolopitecus'],['casi','CASI'],['hmclause','HM.Clause'],['enza','Enza Zaden'],['tribelli','Tribelli'],['biosabor','Biosabor'],['tomatelover','Tomate Lover'],['alejandro','Restaurante Alejandro'],['pizzavega','Pizza Vega'],['lavoz','La Voz de Almería'],['ser','Cadena SER'],['fomento','Fomento Meridional']];
 const caja=$('caja');caja.innerHTML=LG.map(([k,n])=>`<div class="tk" title="${n}"><img src="${src('logos/'+k)}" alt="${n}" draggable="false"></div>`).join('');
-if(quieto){$('marcas').classList.add('quiet');$('mah').textContent='Clientes, medios y proyectos propios.'}
-else{if(!raton)$('mah').textContent='Tócalas para que salten.';
+if(quieto){$('marcas').classList.add('quiet');$('mah').textContent=tx('mah0','Clientes, medios y proyectos propios.')}
+else{if(!raton)$('mah').textContent=tx('mah1','Tócalas para que salten.');
  const {Engine,Bodies,Body,Composite,Constraint}=Matter,en=Engine.create({gravity:{y:1.1},enableSleeping:true}),tk=$$('.tk',caja);let B=[],Wl=[],vivo=false,cogido=null;
  const monta=()=>{const w=caja.clientWidth,h=caja.clientHeight,a=tk[0].offsetWidth,b=tk[0].offsetHeight;Composite.clear(en.world,false);
   Wl=[Bodies.rectangle(w/2,h+100-(movil()?70:10),w*3,200,{isStatic:true}),Bodies.rectangle(-100,h/2-600,200,h+3000,{isStatic:true}),Bodies.rectangle(w+100,h/2-600,200,h+3000,{isStatic:true})];
