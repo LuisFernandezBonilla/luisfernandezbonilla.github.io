@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luisfernandezbonilla.github.io/sitemap.xml
