@@ -6,22 +6,14 @@ gsap.registerPlugin(ScrollTrigger,SplitText);
 /* ---------- mundos de color: [fondo, acento] por capítulo ---------- */
 const CAP=['hero','mani','b2b','casos','gastro','archivo','ia','marcas','via','form','contacto'];
 const FORMA={hero:'voz',mani:'campo',b2b:'globo',casos:'cebolla',gastro:'olla',archivo:'nube',ia:'criterio',marcas:'nube',via:'helice',form:'libro',contacto:'hola'};
-const PAL={
- Huerta:['#e8371f,#ffc93c','#2b0f2e,#ff6a3d','#1230c4,#ffd23f','#ffb81c,#d6281a','#5b1220,#ffb81c','#fff3dc,#e8371f','#c6f24e,#5a1cc9','#ff9ecb,#a3102f','#fff3dc,#1230c4','#5a1cc9,#c6f24e','#e8371f,#ffc93c'],
- Noche:['#12062e,#ff3d7f','#02102b,#ffc93c','#1c0b4a,#35e0c0','#3b0a2e,#ffb81c','#1a0512,#ff6a3d','#0a1f33,#ffd23f','#07302e,#c6f24e','#33106b,#ff9ecb','#12062e,#35e0c0','#3b0a2e,#ff8fb8','#02102b,#ff3d7f'],
- Costa:['#0a5cff,#ffe14d','#ffe14d,#d6281a','#00263f,#ff7a4d','#ff7a4d,#00263f','#04385c,#ffe14d','#eaf6ff,#0a5cff','#7ce0ff,#0a1fa8','#ffd9c7,#d63a1a','#eaf6ff,#e0421a','#0a5cff,#ffe14d','#ff7a4d,#00263f'],
- Especias:['#c2410c,#ffe08a','#3d0c11,#ff9f1c','#7a1f5c,#ffcf4a','#ffcf4a,#8a1538','#8a1538,#ffcf4a','#fdebd0,#b3310e','#ff9f1c,#3d0c11','#f7b7a3,#8a1538','#fdebd0,#7a1f5c','#3d0c11,#ff9f1c','#c2410c,#ffe08a'],
- Mercado:['#ff4f9a,#ffe94a','#5a1cc9,#ff9ecb','#ff5a1f,#3a0a5e','#ffe94a,#5a1cc9','#3a0a5e,#ff4f9a','#fff0f6,#d61c6e','#8df0c6,#5a1cc9','#5a1cc9,#ffe94a','#fff0f6,#5a1cc9','#ff5a1f,#3a0a5e','#ff4f9a,#ffe94a']};
+const COLOR=['#0a5cff,#ffe14d','#ffe14d,#d6281a','#00263f,#ff7a4d','#ff7a4d,#00263f','#04385c,#ffe14d','#eaf6ff,#0a5cff','#7ce0ff,#0a1fa8','#ffd9c7,#d63a1a','#eaf6ff,#e0421a','#0a5cff,#ffe14d','#ff7a4d,#00263f'];
 const lum=h=>{const c=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const tinta=h=>lum(h)>.27?'#1d0a12':'#fff6e8';
 const mezcla=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-k)+parseInt(b.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
-let pal='Huerta',cap='hero';try{pal=PAL[localStorage.lfbE]?localStorage.lfbE:pal}catch{}
-const mundo=c=>{const [bg,acc]=PAL[pal][CAP.indexOf(c)].split(','),ink=tinta(bg);return{bg,acc,ink,on:tinta(acc),ac2:mezcla(ink,acc,.5)}};
+let cap='hero';
+const mundo=c=>{const [bg,acc]=COLOR[CAP.indexOf(c)].split(','),ink=tinta(bg);return{bg,acc,ink,on:tinta(acc),ac2:mezcla(ink,acc,.5)}};
 const viste=()=>{const m=mundo(cap),s=document.documentElement.style;for(const k of['bg','ink','acc','on'])s.setProperty('--'+k,m[k]);return m};
 const ir=c=>{if(c===cap&&ir.ya)return;ir.ya=1;cap=c;const m=viste();Escena.go(FORMA[c],m);Escena.pal&&FORMA[c]==='nube'&&Escena.pal(m);$$('nav div a').forEach(a=>a.classList.toggle('on',a.hash==='#'+({b2b:'b2b',casos:'casos',gastro:'casos',archivo:'casos',ia:'ia',via:'trayectoria',form:'trayectoria',contacto:'contacto'}[c]||'')))};
-$('pal').innerHTML=Object.entries(PAL).map(([n,p])=>`<button aria-label="Paleta ${n}" title="${n}" data-p="${n}" style="${['a','b','c','d'].map((v,i)=>`--${v}:${p[[0,3,2,6][i]].split(',')[0]}`).join(';')}"></button>`).join('');
-const marca=()=>$$('#pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pal));marca();
-$('pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!matchMedia('(hover:hover)').matches&&!$('pal').classList.contains('ab')){$('pal').classList.add('ab');return}$('pal').classList.remove('ab');pal=b.dataset.p;try{localStorage.lfbE=pal}catch{}marca();Escena.pal(viste())};
 
 /* ---------- datos ---------- */
 const P=id=>PF.find(p=>p.id===id),src=n=>'img/'+n+'.jpg';
@@ -90,28 +82,37 @@ if(!quieto&&raton){lenis=new Lenis({lerp:.11});lenis.on('scroll',ScrollTrigger.u
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const d=document.querySelector(a.hash);if(!d)return;e.preventDefault();lenis?lenis.scrollTo(d,{duration:1.6}):d.scrollIntoView({behavior:quieto?'auto':'smooth'})});
 
 /* ---------- nombre elástico ---------- */
-const NM=$$('.nm');NM.forEach(n=>n.innerHTML=[...n.textContent].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join(''));
+const NM=$$('.nm');NM.forEach(n=>n.innerHTML=[...n.textContent].map(c=>`<span>${c}</span>`).join(''));
 const letras=NM.map(n=>$$('span',n));
 // anchura de partida de cada línea (LUIS, FERNÁNDEZ, BONILLA); el cuerpo lo marca la más larga
-const BASE=[138,84,116,116];
-const ajusta=()=>{const b=NM[1];b.style.fontSize='100px';letras.forEach((l,k)=>l.forEach(s=>s.style.setProperty('--w',BASE[k])));const w=letras[1].reduce((a,s)=>a+s.offsetWidth,0),W=innerWidth-2*parseFloat(getComputedStyle(b).left);let f=100*W/w*.985;if(!movil())f=Math.min(100*innerWidth*.585/w,innerHeight*.225);NM.forEach(n=>n.style.fontSize=f+'px');const R=document.documentElement.style;R.setProperty('--fs',f+'px');
- // la foto de Sevilla ocupa lo que le falta a LUIS para llegar al ancho de FERNÁNDEZ
- const an=k=>letras[k].reduce((a,s)=>a+s.offsetWidth,0),x0=parseFloat(getComputedStyle(b).left),lu=an(0)+f*.13;R.setProperty('--sx',x0+lu+'px');R.setProperty('--sw',Math.max(0,an(1)-lu-f*.02)+'px')};
+const BASE=[138,84,116];
+const ajusta=()=>{const b=NM[1],R=document.documentElement.style;letras.forEach((l,k)=>l.forEach(s=>s.style.setProperty('--w',BASE[k])));b.style.fontSize='100px';
+ const w=letras[1].reduce((a,s)=>a+s.offsetWidth,0),f=100*b.clientWidth/w*.97;b.style.fontSize='';R.setProperty('--fs',Math.min(f,innerHeight*(movil()?.1:.205))+'px')};
 document.fonts.ready.then(()=>{ajusta();ScrollTrigger.refresh()});addEventListener('resize',ajusta);ajusta();
+
+/* ---------- bocadillo: se mueve como si hablara y se estira hacia el puntero ---------- */
+const globo=$('globo'),hueco=$('hueco'),yo=$('yo');let gx=0,gy=0,gf=0;
+const forma=(t,cola)=>{let d='';const A=Math.atan2(gy,gx);for(let i=0;i<180;i++){const a=i/180*Math.PI*2-Math.PI;let r=311+5*Math.sin(a*3+t*.9)+4*Math.sin(a*5-t*1.3);
+  let q=a-A;q=Math.atan2(Math.sin(q),Math.cos(q));if(cola)r+=gf*20*Math.exp(-q*q*3);
+  let c=a-2.52;c=Math.atan2(Math.sin(c),Math.cos(c));if(cola)r+=(128+7*Math.sin(t*1.7))*Math.pow(Math.max(0,1-Math.abs(c+.05)/(c<-.05?.14:.3)),1.3);
+  d+=(i?'L':'M')+(320+r*Math.cos(a)).toFixed(1)+' '+(486+r*Math.sin(a)).toFixed(1)}return d+'Z'};
+const habla=t=>{globo.setAttribute('d',forma(t,true));hueco.setAttribute('d',forma(t,false))};habla(1);
+
 if(!quieto){let X=innerWidth*.5,Y=innerHeight*.5,on=false;
  addEventListener('pointermove',e=>{X=e.clientX;Y=e.clientY;on=e.pointerType!=='touch'},{passive:true});
  const cur=letras.map((l,k)=>l.map(()=>BASE[k]));
- gsap.ticker.add(t=>{if(scrollY>innerHeight)return;letras.forEach((l,k)=>{if(k===3){l.forEach((s,i)=>s.style.setProperty('--w',cur[2][i].toFixed(1)));return}const n=l.length,r=NM[k].getBoundingClientRect(),paso=r.width/n;let g=l.map((_,i)=>{const c=r.left+paso*(i+.5),x=on?X:innerWidth*(.5+.5*Math.sin(t*.7+k*2));return Math.exp(-(((c-x)/(paso*1.5))**2))*(on?Math.exp(-(((Y-r.top-r.height/2)/(r.height*1.6))**2)):.75)});
-  const m=g.reduce((a,b)=>a+b,0)/n;l.forEach((s,i)=>{const w=Math.max(55,Math.min(150,BASE[k]+(g[i]-m)*62));cur[k][i]+=(w-cur[k][i])*.12;s.style.setProperty('--w',cur[k][i].toFixed(1))})})});
- gsap.from('.nm.back span',{yPercent:120,rotate:12,stagger:.05,duration:1.3,ease:'expo.out',delay:.1});gsap.from('.nm.front',{opacity:0,duration:1,delay:1.4});gsap.from('.hero .in>*',{y:40,opacity:0,stagger:.12,duration:1,ease:'power3.out',delay:.6});
- // la foto entra, sigue al ratón y se deshace en puntos al bajar
- gsap.from('#yo img',{yPercent:18,opacity:0,duration:1.2,ease:'expo.out',delay:.25});
- gsap.fromTo('#yo',{'--r':'8px'},{'--r':'0px',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top-=6%',end:()=>movil()?'60% top':'bottom 42%',scrub:true,onToggle:t=>$('yo').classList.toggle('pt',t.isActive||t.progress>0)}});
- if(raton)addEventListener('pointermove',e=>gsap.to('#yo img',{x:(e.clientX/innerWidth-.5)*-26,y:(e.clientY/innerHeight-.5)*-10,duration:.9,overwrite:'auto'}),{passive:true});
- gsap.from('.sev',{clipPath:'inset(0 100% 0 0 round 99px)',duration:1.2,ease:'expo.inOut',delay:.5});gsap.from('.rug',{xPercent:120,rotate:40,duration:1.3,ease:'back.out(1.3)',delay:.7});
- gsap.to('.sev',{x:()=>innerWidth*.5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- if(raton)addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gsap.to('.sev img',{xPercent:x*-7,yPercent:y*-5,duration:.9,overwrite:'auto'});gsap.to('.rug img',{scale:1.12,xPercent:x*8,yPercent:y*6,duration:1.1,overwrite:'auto'})},{passive:true});
- gsap.to('.nm.f',{xPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});gsap.to('.nm.a',{xPercent:-45,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});gsap.to('.nm.b',{xPercent:45,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
+ gsap.ticker.add(t=>{if(scrollY>innerHeight)return;
+  letras.forEach((l,k)=>{const n=l.length,r=NM[k].getBoundingClientRect(),an=l[n-1].getBoundingClientRect().right-r.left,paso=an/n;const g=l.map((_,i)=>{const c=r.left+paso*(i+.5),x=on?X:r.left+an*(.5+.5*Math.sin(t*.7+k*2));return Math.exp(-(((c-x)/(paso*1.5))**2))*(on?Math.exp(-(((Y-r.top-r.height/2)/(r.height*1.4))**2)):.6)});
+   const m=g.reduce((a,b)=>a+b,0)/n;l.forEach((s,i)=>{const w=Math.max(55,Math.min(150,BASE[k]+(g[i]-m)*56));cur[k][i]+=(w-cur[k][i])*.12;s.style.setProperty('--w',cur[k][i].toFixed(1))})});
+  if(on){const r=yo.getBoundingClientRect(),dx=X-r.left-r.width/2,dy=Y-r.top-r.height*.58;gx+=(dx-gx)*.08;gy+=(dy-gy)*.08;gf+=(Math.exp(-Math.pow(Math.hypot(dx,dy)/r.width-.5,2)*3)-gf)*.08}
+  habla(t)});
+ gsap.from('.nm span',{yPercent:110,opacity:0,stagger:.035,duration:1.2,ease:'expo.out',delay:.1});gsap.from('.hero .in>*',{y:30,opacity:0,stagger:.1,duration:1,ease:'power3.out',delay:.65});
+ // el bocadillo se infla y Luis asoma
+ gsap.from('#globo',{scale:0,svgOrigin:'60 670',duration:1.25,ease:'elastic.out(1,.75)',delay:.25});gsap.from('#cara',{y:520,opacity:0,duration:1.2,ease:'expo.out',delay:.6});
+ if(raton)addEventListener('pointermove',e=>gsap.to('#cara',{x:(e.clientX/innerWidth-.5)*-12,duration:.9,overwrite:'auto'}),{passive:true});
+ const st=()=>({trigger:'.hero',start:'top top',end:'bottom top',scrub:true});
+ gsap.to('.nm.a',{xPercent:-30,ease:'none',scrollTrigger:st()});gsap.to('.nm.f',{xPercent:10,ease:'none',scrollTrigger:st()});gsap.to('.nm.b',{xPercent:-16,ease:'none',scrollTrigger:st()});
+ gsap.to('#yo',{scale:.62,rotate:-7,ease:'none',scrollTrigger:st()})}
 
 /* ---------- casos en horizontal ---------- */
 const mm=gsap.matchMedia();
