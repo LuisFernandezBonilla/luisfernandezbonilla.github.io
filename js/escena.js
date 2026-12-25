@@ -24,7 +24,7 @@ void main(){
  vec2 onda=p.xy/R*(Q+sin(A*22.+t*2.2)*.035*sin(A*3.-t*.7)*Q);
  p.xy=mix(p.xy,onda,voz);float tenue=mix(1.,smoothstep(1.,1.25,Q)*pow(1.-smoothstep(1.1,lim,Q),1.2),voz);
  vec3 d=rn.xyz-.5;
- p+=caos*(d*vec3(9.,5.,4.)+.35*vec3(sin(t*.5+rn.y*30.),cos(t*.4+rn.z*30.),sin(t*.6+rn.x*30.)));
+ p+=caos*(d*vec3(9.,3.,4.)+.35*vec3(sin(t*.5+rn.y*30.),cos(t*.4+rn.z*30.),sin(t*.6+rn.x*30.)));
  vec4 w=modelMatrix*vec4(p,1.);
  vec2 e=w.xy-mouse.xy;float r=length(e);float f=exp(-r*r*2.6)*mouse.z;
  w.xy+=normalize(e+1e-4)*f*(.18+rn.w*.4);w.z+=f*(.3+rn.x*.9);
@@ -75,7 +75,7 @@ const cache={};
 document.fonts&&document.fonts.load('900 260px Anybody',PAL3D.join(''));
 /* ---- composición por capítulo: x,y (fracción de media pantalla), escala, giro ---- */
 const L={voz:{x:.6,y:0,s:1,z:1.25,op:.95,mouse:1,voz:1},campo:{x:0,y:-.3,s:1,ms:.8,z:1.7,wave:1,op:.9,mop:.75},globo:{x:.57,y:0,s:1.12,mx:0,my:.42,ms:.52,back:1,z:1.35},cebolla:{x:.5,y:0,s:1.35,ms:.9,z:1.6,spin:.16,op:.55,mop:.1},
- olla:{x:.5,y:-.12,s:.92,mx:0,my:.5,ms:.4,z:1.6,spin:.14,rx:.3},nube:{x:0,y:0,s:1,ms:.8,z:2,spin:.03,op:.16,mop:.1},criterio:{x:0,y:.02,s:1,ms:.36,z:1.7,mouse:1},helice:{x:.72,y:0,s:1,mx:1.2,ms:.8,z:1.6,spin:.3,op:.95,mop:.2},
+ olla:{x:.5,y:-.12,s:.92,mx:0,my:.5,ms:.4,z:1.6,spin:.14,rx:.3},nube:{x:0,y:0,s:1,ms:.8,z:2,spin:.03,op:.07,mop:.06},criterio:{x:0,y:-.16,my:.02,s:1,ms:.36,z:1.7,mouse:1},helice:{x:.72,y:0,s:1,mx:1.2,ms:.8,z:1.6,spin:.3,op:.95,mop:.2},
  libro:{x:.56,y:.52,s:.6,mx:0,my:.6,ms:.36,z:1.7,rx:.62,ry:-.35,op:.95},hola:{x:.5,y:.46,s:.95,my:.44,ms:.42,z:1.8,mouse:1}};
 const $yo=document.getElementById('yo'),$pie=document.getElementById('contacto');let baja=0,cur='',mundo=null,T={},t0=performance.now(),mT=1.7,mS=0,spin=0,glo={la:36,lo:-25},ord=.1,ten=0;
 const V={x:0,y:0,s:1,op:0,rx:0,ry:0,back:0,wave:0,sz:1.4,caos:0,voz:1};

@@ -7,14 +7,14 @@ casos:[
  {t:'Sulfega',p:'A shield for crops. A pattern that forms medical crosses and works equally well on a billboard, a sack or a van.',r:'From the brand guide to the road'},
  {t:'Nesbo Export',p:'A garlic and onion exporter built from scratch: brand, catalogue, packaging, website and business development.',r:'Europe, Canada, the US, the UAE and Brazil'},
  {t:'Journalism at Almería’s leading newspaper',p:'More than six years at La Voz de Almería and Cadena SER: culture, interviews, features, radio, web editing and social media. And food, told from the bars and the kitchens.',r:'La Voz de Almería and Cadena SER'}],
-fil:['All','B2B','Food and restaurants','Articles and interviews'],
+fil:['All','B2B','Food','Press'],
 mer:[['Europe','Sales in Europe and trade fairs in Madrid and Berlin.'],['Canada','Opening and managing the channel, dealing directly with importers.'],['US','Opening the channel with importers and distributors.'],['Brazil','Garlic and onions shipped by sea container.'],['UAE','Sea freight operations for the Middle East.']],
 via:[
-['2025 – today','Productos AJF','Marketing Manager · Seville','Strategy, brand, campaigns and website for an agricultural inputs manufacturer. I coordinate in-house design and external suppliers.'],
+['2025 – today','Productos AJF','Marketing Manager, Seville','Strategy, brand, campaigns and website for an agricultural inputs manufacturer. I coordinate in-house design and external suppliers.'],
 ['2021 – 2024','Nesbo Export','Co-founder and Director of Marketing and Business Development','Brand, website, trade fairs and international channel development for garlic and onions. Two people reporting to me.'],
-['2021','Onlinemente','Marketing, social media and SEO · Almería','More than 10 brands, including Tribelli, Biosabor and Pizza Vega.'],
+['2021','Onlinemente','Marketing, social media and SEO, Almería','More than 10 brands, including Tribelli, Biosabor and Pizza Vega.'],
 ['2018 – 2021','El Gastrolopitecus','Food communications, self-employed','My own blog, social media and services for the hospitality sector.'],
-['2018 – 2020','Fama Publicidad','Marketing, social media, SEO and SEM · Almería','CASI, HM.Clause, Restaurante Alejandro, Tomate Lover and the La Ecobanda campaign for the University of Almería.'],
+['2018 – 2020','Fama Publicidad','Marketing, social media, SEO and SEM, Almería','CASI, HM.Clause, Restaurante Alejandro, Tomate Lover and the La Ecobanda campaign for the University of Almería.'],
 ['2015','Contraportada','Communications consultant','Almería City Council and its Municipal Sports Board: social media, press releases and speeches.'],
 ['2012 – 2018','La Voz de Almería and Cadena SER','Journalist and social media','Web editing and social media, culture, interviews and radio. Mentor to colleagues and interns.']],
 fo:[
